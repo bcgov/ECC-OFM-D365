@@ -44,6 +44,11 @@ env:
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  packages: write
+  issues: write
+
 jobs:
   openshift-ci-cd:
     name: Build and deploy Backend to DEV

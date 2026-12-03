@@ -45,6 +45,10 @@ on:
         required: true
         type: string
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   openshift-ci-cd:
     name: Deploy Backend to TEST
