@@ -23,6 +23,7 @@ OFM.Funding.Form = {
                 this.showBanner(executionContext);
                 this.filterFundingModSubgrid(executionContext);
                 formContext.getAttribute("ofm_ops_manager_approval").addOnChange(this.setOpsManagerApproval);
+                this.enableOverrideFundingAgreementTemplate(executionContext);
                 break;
             case 3: //readonly
                 this.showBanner(executionContext);
@@ -742,7 +743,7 @@ OFM.Funding.Form = {
 
         gridContext.setFilterXml(fetchXml);
         gridContext.refresh();
-    }
+    },
 
     //validStartDateOverlappingExistingActiveFA: function (executionContext) {
     //    debugger;
@@ -830,4 +831,24 @@ OFM.Funding.Form = {
     //        );
     //    }
     //}
+    enableOverrideFundingAgreementTemplate: function (executionContext) {
+        debugger;
+        var formContext = executionContext.getFormContext();
+        var overrideFundingAgreementTemplate = formContext.getControl("ofm_override_funding_agreement_template");
+
+        var userRoles = Xrm.Utility.getGlobalContext().userSettings.roles;
+        var enable = false;
+        userRoles.forEach(function hasRole(item, index) {
+            if (item.name === "OFM - System Administrator" || item.name === "OFM - Leadership" || item.name === "OFM - PCM") {
+                enable = true;
+            }
+        });
+        if (enable === true) {
+            overrideFundingAgreementTemplate.setDisabled(false);
+        }
+        else {
+            overrideFundingAgreementTemplate.setDisabled(true);
+        }
+
+    }
 }
